@@ -782,7 +782,7 @@ class Game {
     this.size()
     this.images = {}
     for (const [key, name] of Object.entries({
-      cover: 'pic_main.jpg', drive: 'drive_icon.png', games: 'supgames.png'
+      cover: 'pic_main.jpg', drive: 'drive_icon.png', friend: 'wchat_friend.jpg', pay: 'wchat_pay.png', games: 'supgames.png'
     })) {
       const image = api.createImage()
       image.onload = () => { this.images[key] = image }
@@ -1921,7 +1921,8 @@ class Game {
       ]
       cards.forEach(([key, name, x, height]) => {
         this.label(name, x + 165, y + 15, 17, COLORS.text, 'center')
-        this.label(this.tr('二维码暂未公开', 'QR image not published'), x + 165, y + 90, 14, COLORS.muted, 'center')
+        this.drawImage(key, x, y + 31, 330, height)
+        this.actions.push({ x, y: y + 31, w: 330, h: height, click: () => { this.previewImage = key } })
       })
       this.label(this.tr('支持的游戏', 'Supported Games'), WIDTH / 2, y + 254, 17, COLORS.text, 'center')
       this.drawImage('games', 100, y + 268, 560, 53)

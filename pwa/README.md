@@ -2,6 +2,8 @@
 
 本页面直接复用 7.0.2.21 微信小游戏的 `Game`、`Session`、`Steering`、`Settings`、`Protocol` 和原图。`web-adapter.js` 仅把画布、触摸、传感器、存储和 TCP 套接字转换为浏览器接口。进入驾驶页面会请求 iPhone 运动传感器权限。
 
+**首次发布设置：** 仓库所有者进入 GitHub 的 `Settings → Pages → Build and deployment → Source`，选择 **GitHub Actions**。随后进入 `Actions → Publish WheelSimu PWA`，对最新版本运行工作流。未启用 Pages 前，下述网址会显示 404。
+
 ## 在 iPhone 上打开
 
 1. 用 Safari 打开 `https://howell1618.github.io/WheelSimu/`。
