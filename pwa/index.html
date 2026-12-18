@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#080f17">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="WheelSimu">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="web.css">
+  <title>WheelSimu 7.0.2.21</title>
+</head>
+<body>
+  <canvas id="wheel" aria-label="WheelSimu 控制器"></canvas>
+  <button id="bridge-button" type="button" aria-label="网页连接设置">网页连接</button>
+  <dialog id="bridge-dialog">
+    <form method="dialog">
+      <h2>连接 Windows 电脑</h2>
+      <p>先运行电脑端 WheelSimuServer 和仓库中的 Web 桥接程序，再把它显示的安全连接地址粘贴到这里。</p>
+      <label for="bridge-url">WSS 连接地址</label>
+      <input id="bridge-url" type="url" placeholder="wss://……trycloudflare.com/?token=……" autocomplete="off" spellcheck="false">
+      <p id="bridge-hint">iPhone 和电脑都需要联网。控制数据经你启动的桥接隧道转发。</p>
+      <div class="buttons"><button type="button" id="bridge-save">保存</button><button type="submit">关闭</button></div>
+    </form>
+  </dialog>
+  <div id="rotate" role="status">请将 iPhone 横过来使用</div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="safe-area" aria-hidden="true"></div>
+  <script src="app.js"></script>
+  <script src="web-adapter.js"></script>
+</body>
+</html>
