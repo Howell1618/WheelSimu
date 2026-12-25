@@ -1,321 +1,478 @@
-
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ================================================================
+    内容布局 — 模拟赛车驾驶舱 (合理规划版)
+    左: 刹车 + 档位 | 中: 方向盘(大) + 控制按钮 | 右: 油门 + 离合 + 手刹
+    ================================================================ -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    app:layout_behavior="@string/appbar_scrolling_view_behavior"
-    tools:showIn="@layout/activity_main"
-    android:minWidth="25px"
-    android:minHeight="25px"
-    android:orientation="horizontal">
+    android:orientation="vertical"
+    android:background="#080A0E"
+    android:padding="6dp">
 
+    <!-- ========== 隐藏的旧控件 — 保持兼容 ========== -->
+    <TextView android:id="@+id/textView1" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <TextView android:id="@+id/textView2" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <TextView android:id="@+id/textView4" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <TextView android:id="@+id/textView5" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <Button android:id="@+id/ThrottleButton" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <Button android:id="@+id/BrakeButton" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <Button android:id="@+id/ClutchButton" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <Button android:id="@+id/btnSet" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <Button android:id="@+id/btnReset" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <Button android:id="@+id/btnSetSrd" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <Button android:id="@+id/btnSetSru" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
 
-
+    <!-- ========== 顶部状态栏（紧凑） ========== -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_weight="1"
-        android:layout_gravity="left"
-        android:orientation="vertical">
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="45dp"
-            android:layout_gravity="center"
-            android:orientation="vertical">
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="left"
-                android:gravity="left"
-                android:text="textView4"
-                android:id="@+id/textView4" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:gravity="left"
-                android:orientation="horizontal">
-
-                <ScrollView
-                    android:minWidth="25px"
-                    android:minHeight="25px"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:id="@+id/scrollView1">
-                    <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="left"
-                        android:orientation="horizontal">
-                        <TextView
-                            android:layout_width="100dp"
-                            android:layout_height="wrap_content"
-                            android:gravity="left"
-                            android:text="textView5"
-                            android:id="@+id/textView5" />
-                        <TextView
-                            android:layout_width="100dp"
-                            android:layout_height="wrap_content"
-                            android:gravity="left"
-                            android:text="textView1"
-                            android:id="@+id/textView1" />
-                    </LinearLayout>
-                </ScrollView>
-            </LinearLayout>
-        </LinearLayout>
-
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_gravity="top"
-            android:gravity="center"
-            android:orientation="horizontal">
-
-            <Button
-                android:text="SR-"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:id="@+id/btnSetSrd" />
-
-            <Button
-                android:text="SR+"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:id="@+id/btnSetSru" />
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_gravity="bottom"
-            android:gravity="center|bottom"
-            android:orientation="vertical">
-
-            <Button
-                android:text="DOWN"
-                android:layout_width="200dp"
-                android:layout_height="90dp"
-                android:id="@+id/btnGearDown" />
-
-
-            <SlidingDrawer
-                android:content="@+id/cntBrake"
-                android:handle="@+id/BrakeButton"
-                android:minWidth="25px"
-                android:minHeight="25px"
-                android:layout_width="110dp"
-                android:layout_height="140dp"
-                android:id="@+id/sldBrake">
-
-                <Button
-                    android:text="Brake"
-                    android:layout_width="110dp"
-                    android:layout_height="125dp"
-                    android:layout_marginBottom= "10dp"
-                    android:id="@+id/BrakeButton" />
-
-                <LinearLayout
-                    android:id="@+id/cntBrake"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent">
-                </LinearLayout>
-            </SlidingDrawer>
-
-        </LinearLayout>
-    </LinearLayout>
-
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_weight="1"
-        android:layout_gravity="center"
-        android:orientation="vertical">
+        android:layout_height="34dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="10dp"
+        android:background="@drawable/round_rect_bg">
 
         <TextView
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="top"
+            android:text="SIM"
+            android:textColor="#FF4FC3F7"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.1" />
+
+        <!-- 状态文字 -->
+        <TextView
+            android:id="@+id/textView3"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="A=0 B=0 T=0 C=0 HB=OFF"
+            android:textColor="#99808890"
+            android:textSize="9sp"
+            android:fontFamily="monospace"
+            android:singleLine="true"
+            android:ellipsize="end"
             android:gravity="center"
-            android:text="textView2"
-            android:id="@+id/textView2"/>
+            android:layout_marginHorizontal="8dp" />
+
+        <EditText
+            android:id="@+id/IPText1"
+            android:layout_width="120dp"
+            android:layout_height="26dp"
+            android:inputType="text"
+            android:text="192.168.1.100:5050"
+            android:textColor="#FF8A9CA8"
+            android:textSize="10sp"
+            android:background="@drawable/edit_bg"
+            android:paddingHorizontal="6dp"
+            android:singleLine="true" />
+
+        <Button
+            android:id="@+id/Connect"
+            android:layout_width="46dp"
+            android:layout_height="26dp"
+            android:text="连接"
+            android:textColor="#E0E0E0"
+            android:textSize="10sp"
+            android:textStyle="bold"
+            android:background="@drawable/btn_accent"
+            android:paddingHorizontal="0dp"
+            android:layout_marginStart="4dp" />
+
+        <Button
+            android:id="@+id/btnNetMode"
+            android:layout_width="34dp"
+            android:layout_height="26dp"
+            android:text="TCP"
+            android:textColor="#80DEEA"
+            android:textSize="9sp"
+            android:textStyle="bold"
+            android:background="@drawable/btn_dark_small"
+            android:paddingHorizontal="0dp"
+            android:layout_marginStart="4dp" />
+
+        <!-- 布局切换按钮 -->
+        <Button
+            android:id="@+id/btnLayoutSwitch"
+            android:layout_width="46dp"
+            android:layout_height="26dp"
+            android:text="布局0"
+            android:textColor="#FFFFB74D"
+            android:textSize="9sp"
+            android:textStyle="bold"
+            android:background="@drawable/btn_dark_small"
+            android:paddingHorizontal="0dp"
+            android:layout_marginStart="4dp" />
+
+        <TextView
+            android:id="@+id/textView_Ver"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#555D65"
+            android:textSize="9sp"
+            android:layout_marginStart="6dp" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginVertical="4dp"
+        android:background="#18222B" />
+
+    <!-- ========== 中间主体三列布局（方向盘优先） ========== -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal"
+        android:weightSum="10">
+
+        <!-- ===== 左栏 — 档位 + 刹车 (weight=2.2)，刹车与右栏油门同高 ===== -->
         <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="500px"
-            android:layout_gravity="center"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="2.2"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:paddingHorizontal="2dp">
+
+            <!-- 档位区域（上半，与右栏离合同高，占档位按钮更大空间） -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center_horizontal">
+
+                <!-- 档位模式切换按钮 -->
+                <Button
+                    android:id="@+id/btnGearMode"
+                    android:layout_width="match_parent"
+                    android:layout_height="30dp"
+                    android:text="档位: 简易档"
+                    android:textColor="#FF4FC3F7"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:background="@drawable/btn_dark"
+                    android:layout_marginBottom="4dp" />
+
+                <!-- 档位面板：根据档位模式切换显示，占满档位区域剩余空间 -->
+                <FrameLayout
+                    android:id="@+id/gearControlsContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:layout_marginBottom="4dp">
+
+                <!-- 简易档面板：仅油门/刹车，无任何挡位控制 -->
+                <LinearLayout
+                    android:id="@+id/simpleGearPanel"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal"
+                    android:gravity="center">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="仅油门/刹车 · 无挡位控制"
+                        android:textColor="#FF78909C"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <!-- 真实自动挡面板：P=驻车 / D=前进 / N=空挡 / R=倒车 -->
+                <LinearLayout
+                    android:id="@+id/autoGearPanel"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical">
+                    <Button
+                        android:id="@+id/btnAutoP"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="0.4"
+                        android:text="P 驻车"
+                        android:textColor="#FFFFB74D"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:background="@drawable/btn_dark" />
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="#FF4B535C" />
+                    <Button
+                        android:id="@+id/btnAutoD"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="0.4"
+                        android:text="D 前进"
+                        android:textColor="#FF69F0AE"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:background="@drawable/btn_dark" />
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="#FF4B535C" />
+                    <Button
+                        android:id="@+id/btnAutoN"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="0.4"
+                        android:text="N 空挡"
+                        android:textColor="#FF80DEEA"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:background="@drawable/btn_dark" />
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="#FF4B535C" />
+                    <Button
+                        android:id="@+id/btnAutoR"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="0.4"
+                        android:text="R 倒车"
+                        android:textColor="#FFFF5252"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:background="@drawable/btn_dark" />
+                </LinearLayout>
+
+                <!-- 序列挡面板：升挡/降挡 -->
+                <LinearLayout
+                    android:id="@+id/seqGearPanel"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal"
+                    android:gravity="center"
+                    android:weightSum="2">
+                    <Button
+                        android:id="@+id/btnGearDown"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="match_parent"
+                        android:text="▼ 降挡"
+                        android:textColor="#FFFF5252"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:background="@drawable/btn_dark" />
+                    <Button
+                        android:id="@+id/btnGearUp"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="match_parent"
+                        android:text="▲ 升挡"
+                        android:textColor="#FF69F0AE"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:background="@drawable/btn_dark"
+                        android:layout_marginStart="4dp" />
+                </LinearLayout>
+
+                <!-- 5档手动挡面板：H 型 1 3 5 / N / 2 4 R -->
+                <LinearLayout
+                    android:id="@+id/manualGear5Panel"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <!-- 第1行：1 3 5 -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:orientation="horizontal">
+                        <Button android:id="@+id/btnGear1" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:text="1" android:textColor="#FFE0E0E0" android:textSize="13sp" android:textStyle="bold" android:background="@drawable/btn_dark" />
+                        <Button android:id="@+id/btnGear3" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:text="3" android:textColor="#FFE0E0E0" android:textSize="13sp" android:textStyle="bold" android:background="@drawable/btn_dark" android:layout_marginStart="2dp" />
+                        <Button android:id="@+id/btnGear5" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:text="5" android:textColor="#FFE0E0E0" android:textSize="13sp" android:textStyle="bold" android:background="@drawable/btn_dark" android:layout_marginStart="2dp" />
+                    </LinearLayout>
+
+                    <!-- 第2行：空挡 N -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:orientation="horizontal"
+                        android:gravity="center"
+                        android:layout_marginTop="2dp">
+                        <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+                        <Button android:id="@+id/btnGearN" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:text="N" android:textColor="#FF80DEEA" android:textSize="13sp" android:textStyle="bold" android:background="@drawable/btn_dark" />
+                        <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+                    </LinearLayout>
+
+                    <!-- 第3行：2 4 R -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="2dp">
+                        <Button android:id="@+id/btnGear2" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:text="2" android:textColor="#FFE0E0E0" android:textSize="13sp" android:textStyle="bold" android:background="@drawable/btn_dark" />
+                        <Button android:id="@+id/btnGear4" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:text="4" android:textColor="#FFE0E0E0" android:textSize="13sp" android:textStyle="bold" android:background="@drawable/btn_dark" android:layout_marginStart="2dp" />
+                        <Button android:id="@+id/btnGearR" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:text="R" android:textColor="#FFFF5252" android:textSize="13sp" android:textStyle="bold" android:background="@drawable/btn_dark" android:layout_marginStart="2dp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- 6档手动挡面板：H 型 R 1 3 5 / _ N _ / _ 2 4 6（2/4/6 分别与 1/3/5 对齐） -->
+                <LinearLayout
+                    android:id="@+id/manualGear6Panel"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <!-- 第1行：R 1 3 5 -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:orientation="horizontal">
+                        <Button android:id="@+id/btn6GearR" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:text="R" android:textColor="#FFFF5252" android:textSize="13sp" android:textStyle="bold" android:background="@drawable/btn_dark" />
+                        <Button android:id="@+id/btn6Gear1" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:text="1" android:textColor="#FFE0E0E0" android:textSize="13sp" android:textStyle="bold" android:background="@drawable/btn_dark" android:layout_marginStart="2dp" />
+                        <Button android:id="@+id/btn6Gear3" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:text="3" android:textColor="#FFE0E0E0" android:textSize="13sp" android:textStyle="bold" android:background="@drawable/btn_dark" android:layout_marginStart="2dp" />
+                        <Button android:id="@+id/btn6Gear5" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:text="5" android:textColor="#FFE0E0E0" android:textSize="13sp" android:textStyle="bold" android:background="@drawable/btn_dark" android:layout_marginStart="2dp" />
+                    </LinearLayout>
+
+                    <!-- 第2行：空挡 N（与 1/2 同列） -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="2dp">
+                        <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+                        <Button android:id="@+id/btn6GearN" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:text="N" android:textColor="#FF80DEEA" android:textSize="13sp" android:textStyle="bold" android:background="@drawable/btn_dark" />
+                        <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+                        <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+                    </LinearLayout>
+
+                    <!-- 第3行：2 4 6（2 与 1 对齐） -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="2dp">
+                        <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+                        <Button android:id="@+id/btn6Gear2" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:text="2" android:textColor="#FFE0E0E0" android:textSize="13sp" android:textStyle="bold" android:background="@drawable/btn_dark" />
+                        <Button android:id="@+id/btn6Gear4" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:text="4" android:textColor="#FFE0E0E0" android:textSize="13sp" android:textStyle="bold" android:background="@drawable/btn_dark" android:layout_marginStart="2dp" />
+                        <Button android:id="@+id/btn6Gear6" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:text="6" android:textColor="#FFE0E0E0" android:textSize="13sp" android:textStyle="bold" android:background="@drawable/btn_dark" android:layout_marginStart="2dp" />
+                    </LinearLayout>
+                </LinearLayout>
+                </FrameLayout>
+            </LinearLayout>
+
+            <!-- 占位 View：对应右栏手刹按钮高度，保证刹车与油门严格同高 -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="42dp" />
+
+            <!-- 刹车（下半，与右栏油门同高） -->
+            <FrameLayout
+                android:id="@+id/gaugeBrake"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="match_parent"
+            android:layout_marginHorizontal="4dp"
+            android:background="#15222C" />
+
+        <!-- ===== 中间 — 方向盘 (weight=4.6, 最大) ===== -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="4.6"
+            android:orientation="vertical"
             android:gravity="center">
 
-            <ScrollView
-                android:minWidth="25px"
-                android:minHeight="25px"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:id="@+id/scrollView2">
+            <!-- 方向盘容器 -->
+            <FrameLayout
+                android:id="@+id/steeringWheelContainer"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:layout_margin="2dp" />
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="left"
-                    android:text="Hello World!"
-                    android:id="@+id/textView3"/>
-
-            </ScrollView>
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_gravity="top"
-            android:gravity="center"
-            android:orientation="horizontal">
-
-            <Button
-                android:text="Clear Angle"
-                android:layout_width="200dp"
-                android:layout_height="wrap_content"
-                android:id="@+id/btnClearAngle" />
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_gravity="bottom"
-            android:gravity="center|bottom"
-            android:layout_marginBottom= "20dp"
-            android:orientation="vertical">
-
+            <!-- 控制按钮行 -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:orientation="horizontal"
                 android:gravity="center"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="IP："
-                    android:id="@+id/textViewIP"/>
-
-                <EditText
-                    android:layout_width="150dp"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:id="@+id/IPText1"
-                    android:inputType="number|none|numberDecimal|text"
-                    android:text="192.168.1.111" />
-            </LinearLayout>
-
-            <Button
-                android:text="连接"
-                android:layout_width="100dp"
-                android:layout_height="50dp"
-                android:id="@+id/Connect" />
-        </LinearLayout>
-    </LinearLayout>
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_weight="1"
-        android:layout_gravity="right"
-        android:orientation="vertical">
-
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="45dp"
-            android:layout_gravity="top"
-            android:gravity="center_horizontal"
-            android:orientation="horizontal">
-            <TextView
-                android:text="OFF"
-                android:textAppearance="?android:attr/textAppearanceMedium"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:id="@+id/textView_OFF"/>
-
-            <Switch
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:id="@+id/SteerEnableSwitch" />
-
-            <TextView
-                android:text="ON"
-                android:textAppearance="?android:attr/textAppearanceMedium"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:id="@+id/textView_ON" />
-        </LinearLayout>
-
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_gravity="top"
-            android:gravity="center"
-            android:orientation="horizontal">
-
-            <Button
-                android:text="SX-"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:id="@+id/btnSet" />
-
-            <Button
-                android:text="SX+"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:id="@+id/btnReset" />
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_gravity="bottom"
-            android:gravity="center|bottom"
-            android:orientation="vertical">
-
-            <Button
-                android:text="UP"
-                android:layout_width="200dp"
-                android:layout_height="90dp"
-                android:id="@+id/btnGearUp" />
-
-            <SlidingDrawer
-                android:content="@+id/cntThrottle"
-                android:handle="@+id/ThrottleButton"
-                android:minWidth="25px"
-                android:minHeight="25px"
-                android:layout_width="110dp"
-                android:layout_height="140dp"
-                android:id="@+id/sldThrottle">
-
-                <Button
-                    android:text="Throttle"
-                    android:layout_width="110dp"
-                    android:layout_height="125dp"
-                    android:layout_marginBottom= "10dp"
-                    android:id="@+id/ThrottleButton" />
+                android:layout_marginTop="4dp">
 
                 <LinearLayout
-                    android:id="@+id/cntThrottle"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent">
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:layout_marginStart="12dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="数据传输"
+                        android:textColor="#8878909C"
+                        android:textSize="10sp"
+                        android:layout_marginEnd="4dp" />
+                    <Switch
+                        android:id="@+id/SteerEnableSwitch"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
                 </LinearLayout>
-            </SlidingDrawer>
-
-
-
+            </LinearLayout>
         </LinearLayout>
 
+        <View
+            android:layout_width="1dp"
+            android:layout_height="match_parent"
+            android:layout_marginHorizontal="4dp"
+            android:background="#15222C" />
+
+        <!-- ===== 右栏 — 油门 + 离合 + 手刹 (weight=2.2) ===== -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="2.2"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:paddingHorizontal="2dp">
+
+            <!-- 离合 (上半) -->
+            <FrameLayout
+                android:id="@+id/gaugeClutch"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:layout_marginBottom="4dp" />
+
+            <!-- 手刹（赛车红警示样式） -->
+            <Button
+                android:id="@+id/HandbrakeSwitch"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:text="■ 手刹"
+                android:textColor="#FFFF5252"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:background="@drawable/btn_dark"
+                android:gravity="center"
+                android:layout_marginBottom="4dp" />
+
+            <!-- 油门 (下半) -->
+            <FrameLayout
+                android:id="@+id/gaugeThrottle"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+        </LinearLayout>
     </LinearLayout>
 
 </LinearLayout>
