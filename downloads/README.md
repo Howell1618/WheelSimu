@@ -3,7 +3,7 @@
 | 下载 / Download | 用途 / What it is |
 | --- | --- |
 | [盘魔 Windows 服务端 7.0.2.1 x64（ZIP）](https://raw.githubusercontent.com/Howell1618/WheelSimu/master/downloads/WheelSimuServer-7.0.2.1-net472-x64.zip) | 最新 x64 版（.NET Framework 4.7.2，vJoy 2.2.2.0） / Latest x64 build, including TCP, UDP, Bluetooth and WebRTC |
-| [旧版 Windows 服务端 7.0.1.6（ZIP）](https://raw.githubusercontent.com/Howell1618/WheelSimu/master/downloads/WheelSimuServer-7.0.1.6-Windows.zip) | 历史版本，保留用于回退 / Previous version retained for rollback |
+| [旧版 Windows 服务端 7.0.1.6（ZIP）](https://raw.githubusercontent.com/Howell1618/WheelSimu/master/downloads/WheelSimuServer-7.0.1.6-Windows.zip) | 历史 x86 版，仅供 Android 局域网连接回退；不支持 iPhone Safari / WebRTC，与 vJoy 2.2.2.0 驱动的兼容性未验证。iPhone 请使用 7.0.2.1 x64。 / Historical x86 Android/LAN build only; no iPhone Safari or WebRTC support. Compatibility with the vJoy 2.2.2.0 driver is unverified. Use 7.0.2.1 x64 for iPhone. |
 | [vJoy 2.2.2.0 安装包（EXE）](https://raw.githubusercontent.com/Howell1618/WheelSimu/master/downloads/vJoySetup_v2.2.2.0_Win10_Win11.exe) | Windows 10/11 虚拟手柄驱动；已安装 vJoy 2.2.2.0 则可跳过 / Virtual joystick driver; skip if vJoy 2.2.2.0 is already installed |
 
 ## PC 服务端的连接方式 / PC connection modes
