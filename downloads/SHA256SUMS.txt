@@ -1,4 +1,3 @@
 378d2ec1b9582772619ff220b0babee26bd130f9cf964fd441f7e31ff3d0c181  WheelSimuServer-7.0.1.6-Windows.zip
 ef569a3105cd301b89580f18f60c66b339e95296acf2c0dfcaf4b4bbf8ab68fe  vJoySetup_v2.2.2.0_Win10_Win11.exe
-8f226e010e879189871437396b8f68c722a26d34710c6bb7886b62ef3e321a7c  WheelSimuServer-7.0.1.16-net472-x64.zip
 5d0a1a22d6796ccc25d16337440cd6e9a2f29aeb96fa65212d12aed6fb08cf42  WheelSimuServer-7.0.2.1-net472-x64.zip

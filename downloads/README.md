@@ -3,7 +3,6 @@
 | 下载 / Download | 用途 / What it is |
 | --- | --- |
 | [盘魔 Windows 服务端 7.0.2.1 x64（ZIP）](https://raw.githubusercontent.com/Howell1618/WheelSimu/master/downloads/WheelSimuServer-7.0.2.1-net472-x64.zip) | 最新 x64 版（.NET Framework 4.7.2，vJoy 2.2.2.0） / Latest x64 build, including TCP, UDP, Bluetooth and WebRTC |
-| [旧版 Windows 服务端 7.0.1.16 x64（ZIP）](https://raw.githubusercontent.com/Howell1618/WheelSimu/master/downloads/WheelSimuServer-7.0.1.16-net472-x64.zip) | 上一版本，保留用于回退 / Previous x64 version retained for rollback |
 | [旧版 Windows 服务端 7.0.1.6（ZIP）](https://raw.githubusercontent.com/Howell1618/WheelSimu/master/downloads/WheelSimuServer-7.0.1.6-Windows.zip) | 历史版本，保留用于回退 / Previous version retained for rollback |
 | [vJoy 2.2.2.0 安装包（EXE）](https://raw.githubusercontent.com/Howell1618/WheelSimu/master/downloads/vJoySetup_v2.2.2.0_Win10_Win11.exe) | Windows 10/11 虚拟手柄驱动；已安装 vJoy 2.2.2.0 则可跳过 / Virtual joystick driver; skip if vJoy 2.2.2.0 is already installed |
 
@@ -48,7 +47,6 @@ The iPhone Safari web app connects to the Windows companion via LAN WebRTC. Foll
 ### 来源与校验 / Sources and checksums
 
 - 7.0.2.1 x64: project build (2026-12-26 UTC). ZIP integrity, executable file version, x64 EXE and native vJoy/WebView2 DLL architecture checked. Native vJoyInterface.dll matches the previous verified SDK file; actual Windows hardware behavior and force feedback have not yet been independently tested. / 已核对压缩包完整性、版本号及 x64 架构；实际设备、驱动输出及力反馈仍待实机验证。
-- 7.0.1.16 x64: project release build (2026-12-26 UTC), with official vJoy 2.2.2.0 x64 interface and its x64 .NET wrapper. The ZIP, PE architecture, and byte-for-byte match of the native vJoyInterface.dll to the official SDK were checked; actual vJoy driver output and force feedback remain to be validated on Windows hardware. / 已核对压缩包完整性和 x64 架构；实际驱动输出及力反馈仍待实机验证。
 - 7.0.1.6: original binaries from the original build (Actions run 47063867664; archived provenance).
 - vJoy: unchanged copy of the installer from the [BrunnerInnovation v2.2.2.0 release](https://github.com/BrunnerInnovation/vJoy/releases/tag/v2.2.2.0). The publisher describes the installer and driver as signed. [vJoy license](./LICENSE-vJoy.txt).
 - [SHA-256 checksums for all downloads](./SHA256SUMS.txt). On Windows, use `Get-FileHash <filename> -Algorithm SHA256` in PowerShell. The downloads have been checked for byte integrity.
