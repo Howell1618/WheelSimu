@@ -8,7 +8,7 @@ Turn your phone into a steering wheel and pedals for Windows racing and driving 
 
 - **Android:** [Google Play](https://play.google.com/store/apps/details?id=com.Howell.wheelsimu)
 - **iPhone / Safari:** [WheelSimu Web](https://wangcanhao-cmd.github.io/OpenAI-Pub/wheelsimu/)
-- **Windows:** [PC companion 7.0.1.16 (x64)](https://raw.githubusercontent.com/Howell1618/WheelSimu/master/downloads/WheelSimuServer-7.0.1.16-net472-x64.zip)
+- **Windows:** [PC companion 7.0.2.1 (x64)](https://raw.githubusercontent.com/Howell1618/WheelSimu/master/downloads/WheelSimuServer-7.0.2.1-net472-x64.zip)
 - **Driver / 驱动:** [vJoy 2.2.2.0](https://raw.githubusercontent.com/Howell1618/WheelSimu/master/downloads/vJoySetup_v2.2.2.0_Win10_Win11.exe)
 
 [完整中英文安装说明 / Windows installation and phone pairing](./downloads/README.md) · [Checksums / 校验值](./downloads/SHA256SUMS.txt)
